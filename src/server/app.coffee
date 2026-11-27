@@ -13,7 +13,7 @@ mailgun = require('mailgun-js')
 require 'ndx-server'
 .config
   database: 'db'
-  tables: ['users', 'issues', 'tasks', 'contractors', 'landlords', 'messages', 'emailtemplates', 'smstemplates', 'shorttoken']
+  tables: ['users', 'issues', 'tasks', 'contractors', 'landlords', 'messages', 'emailtemplates', 'smstemplates', 'shorttoken', 'trades']
   localStorage: './data'
   hasInvite: true
   hasForgot: true

@@ -336,8 +336,8 @@ require 'ndx-server'
       _id: req.params.issueId
     issue = await ndx.database.selectOne 'issues', _id: req.params.issueId
     if issue
-      sendMessage = (method, mailOrNo) ->
-        template = await ndx.database.selectOne method + 'templates', name: 'Complete'
+      sendMessage = (method, mailOrNo, templateName) ->
+        template = await ndx.database.selectOne method + 'templates', name: templateName
         if issue and template
           contractor = await ndx.database.selectOne 'contractors', _id:issue.booked
           if contractor and mailOrNo
@@ -353,8 +353,10 @@ require 'ndx-server'
                 numbers: [mailOrNo.trim()]
                 body: template.body
               , template
-      sendMessage 'email', issue.tenantEmail
-      sendMessage 'sms', issue.tenantPhone
+      sendMessage 'email', issue.landlordEmail, 'LANDLORD - Job Complete'
+      sendMessage 'email', issue.tenantEmail, 'TENANT - Job Complete'
+      sendMessage 'sms', issue.landlordPhone, 'LANDLORD - Job Complete'
+      sendMessage 'sms', issue.tenantPhone, 'TENANT - Job Complete'
     res.end 'OK'
   ndx.app.get '/api/restore/:issueId', ndx.authenticate(), (req, res, next) ->
     issue = await ndx.database.selectOne 'issues', _id: req.params.issueId

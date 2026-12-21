@@ -339,9 +339,9 @@ require 'ndx-server'
       sendMessage = (method, mailOrNo, templateName) ->
         template = await ndx.database.selectOne method + 'templates', name: templateName
         if issue and template
-          contractor = await ndx.database.selectOne 'contractors', _id:issue.booked
-          if contractor and mailOrNo
-            issue.contractor = contractor.name
+          #ontractor = await ndx.database.selectOne 'contractors', _id:issue.booked
+          if mailOrNo
+            #issue.contractor = contractor.name
             if method is 'email'
               template.to = mailOrNo.trim()
               template.subject = template.subject
